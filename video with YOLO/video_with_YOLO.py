@@ -4,7 +4,13 @@ import cv2
 
 model = YOLO('yolov8n.pt')
 
-cap = cv2.VideoCapture(r"C:\VS 2022\video with YOLO\When My City's Traffic Lights Turn Off __ ViralHog.mp4")
+import sys
+
+# Source video: first command-line argument, or input.mp4 in the working directory
+source = sys.argv[1] if len(sys.argv) > 1 else "input.mp4"
+cap = cv2.VideoCapture(source)
+if not cap.isOpened():
+    raise SystemExit(f"Could not open video: {source}\nPass a path: python video_with_YOLO.py path/to/video.mp4")
 
 save_output = True
 if save_output:
